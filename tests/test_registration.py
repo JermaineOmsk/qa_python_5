@@ -1,0 +1,27 @@
+import pytest
+from user_data import random_user 
+from selenium.webdriver.support import expected_conditions
+from selenium.webdriver.support.wait import WebDriverWait
+from locators import locators
+def test_success_registration(driver_chrome):
+    driver_chrome.find_element(*locators.button_personal_account).click() #ищем кнопку личный кабинет и кликаем на нее
+    WebDriverWait(driver_chrome, 5).until(expected_conditions.visibility_of_element_located(locators.enter)) #ждем прогрузки страницы до надписи вход
+    driver_chrome.find_element(*locators.link_reg).click() #кликаем на ссылку регистрации
+    WebDriverWait(driver_chrome, 5).until(expected_conditions.visibility_of_element_located(locators.registration)) #ждем прогрузку страницы до надписи регистрация
+    driver_chrome.find_element(*locators.name).send_keys(random_user.name) #вводим рандомное имя в поле с плейсхолдеров имя
+    driver_chrome.find_element(*locators.email).send_keys(random_user.mail) #вводим рандомное мыло в поле с плейсхолдеров мыло
+    driver_chrome.find_element(*locators.password).send_keys(random_user.valid_password) #вводим пароль в поле с плейсхолдером пароль
+    driver_chrome.find_element(*locators.button_reg).click() #кликаем на кнопку регистрации 
+    WebDriverWait(driver_chrome, 5).until(expected_conditions.visibility_of_element_located(locators.enter)) #ждем прогрузки страницы до надписи вход
+    assert driver_chrome.find_element(*locators.enter).text == 'Вход'
+
+def test_negative_registration(driver_chrome):
+    driver_chrome.find_element(*locators.button_personal_account).click() #ищем кнопку личный кабинет и кликаем на нее
+    WebDriverWait(driver_chrome, 5).until(expected_conditions.visibility_of_element_located(locators.enter)) #ждем прогрузки страницы до надписи вход
+    driver_chrome.find_element(*locators.link_reg).click() #кликаем на ссылку регистрации
+    WebDriverWait(driver_chrome, 5).until(expected_conditions.visibility_of_element_located(locators.registration)) #ждем прогрузку страницы до надписи регистрация
+    driver_chrome.find_element(*locators.name).send_keys(random_user.name) #вводим рандомное имя в поле с плейсхолдеров имя
+    driver_chrome.find_element(*locators.email).send_keys(random_user.mail) #вводим рандомное мыло в поле с плейсхолдеров мыло
+    driver_chrome.find_element(*locators.password).send_keys(random_user.not_valid_password ) #вводим неправильный пароль в поле с плейсхолдером пароль
+    driver_chrome.find_element(*locators.button_reg).click() #кликаем на кнопку регистрации 
+    assert driver_chrome.find_element(*locators.wrong_pass).text == 'Некорректный пароль'
