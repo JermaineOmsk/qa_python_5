@@ -25,3 +25,4 @@ class locators:
     text_bread = (By.XPATH, "//h2[text()='Булки']") # надпись Булки
     text_sauce = (By.XPATH, "//h2[text()='Соусы']") # надпись Соусы
     text_topping= (By.XPATH, "//h2[text()='Начинки']") # надпись Начинки
+    wrong_user = (By.XPATH, '//p[text() = "Такой пользователь уже существует"]') #Такой пользователь уже существует"
