@@ -1,0 +1,1 @@
+url = "https://stellarburgers.education-services.ru/"
